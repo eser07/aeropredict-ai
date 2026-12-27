@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f19">
+<meta name="description" content="AeroPredict AI: sAERO için kaynaklı piyasa araştırması, 10.000 AERO ile %35,01 havuz sınırına göre tahsis senaryosu ve geçmiş veri şeffaflığı.">
+<title>AeroPredict AI · sAERO Tahsis Laboratuvarı</title>
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./math.js"></script>
+<script defer src="./config.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<a href="#planner" class="skip">Hesaplayıcıya geç</a>
+<div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+<div class="page">
+<header class="topbar">
+ <a class="logo" href="#home" aria-label="AeroPredict AI ana sayfa"><span class="brand-mark">A<span class="mark-spark">✦</span></span><span class="brand-name">AeroPredict <b>AI</b><small>INTELLIGENCE FOR ALLOCATORS</small></span></a>
+ <nav aria-label="Ana menü"><a href="#planner">Tahsis aracı</a><a href="#markets">Havuzlar</a><a href="#method">Nasıl çalışır?</a><a href="#support">Destek</a></nav>
+ <a class="nav-action" href="https://app.aero.xyz/markets/allocate" target="_blank" rel="noopener noreferrer">Aero'ya git <span aria-hidden="true">↗</span></a>
+</header>
+<main id="home">
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> AERO · sAERO · PREDICTIVE ALLOCATION <span class="divider-dot">/</span> BAĞIMSIZ ARAŞTIRMA</div>
+ <h1>Ödülün peşinden değil,<br><span class="gradient">verinin izinden git.</span></h1>
+ <p>Aero havuzlarını karşılaştır. sAERO tahsis gücünü dağıt. Kendi payının havuz getirisine etkisini gör. <strong>Cüzdan bağlamadan, tek ekranda.</strong></p>
+ <div class="hero-actions"><a class="btn btn-primary" href="#planner">10.000 AERO ile hesapla <span>↘</span></a><a class="btn btn-ghost" href="#method">Hesaplama yöntemimiz <span>↗</span></a></div>
+ <div class="source-line"><span class="dot-muted"></span> Bağımsız araştırma aracı · Yalnızca okuma · Otomatik işlem yok</div>
+ </div>
+ <div class="hero-visual" aria-label="Araştırma aşamaları"><div class="visual-top"><span>ALLOCATION INTELLIGENCE</span><span class="visual-orb">◈</span></div><div class="radar"><span class="radar-core">A<span>✦</span></span><i class="radar-line r1"></i><i class="radar-line r2"></i><i class="radar-line r3"></i><i class="radar-line r4"></i><div class="radar-tag rt1">REVENUE</div><div class="radar-tag rt2">ALLOCATION</div><div class="radar-tag rt3">EVIDENCE</div></div><div class="visual-bottom"><span>READ-ONLY RESEARCH</span><span>BASE + 6 AĞ</span></div></div>
+</section>
+<section class="metrics" aria-label="Veri durumu">
+ <div class="metric"><span>İzlenen piyasa</span><strong id="metric-count">—</strong><small id="metric-count-note">Kaynak bekleniyor</small></div>
+ <div class="metric"><span>Kaynak güncelliği</span><strong id="metric-age">—</strong><small id="metric-date">Son gözlem bilinmiyor</small></div>
+ <div class="metric"><span>Ölçüm penceresi</span><strong id="metric-window">—</strong><small>Geçmiş ücret ve teşvik gözlemleri</small></div>
+ <div class="metric"><span>Havuz başına üst sınır</span><strong class="lime">%35,01</strong><small>Kişisel çeşitlendirme tercihi</small></div>
+</section>
+<div id="data-notice" class="data-notice" role="status" aria-live="polite"><span class="notice-symbol">○</span><span id="data-notice-text">Güncel kaynak verisi kontrol ediliyor…</span><button id="refresh" type="button">Yenile</button></div>
+<section id="planner" class="planner-section">
+ <div class="section-heading"><div><div class="section-kicker">01 / TAHSİS LABORATUVARI</div><h2>10.000 AERO için <span>akıllı senaryo.</span></h2><p>Havuzların son dönemdeki gelir hızı ve mevcut tahsis gücü üzerinden, eklediğin gücün olası payını hesaplar.</p></div><span class="section-pill">İŞLEM YAPILMAZ</span></div>
+ <div class="planner-layout">
+ <form class="control-panel" id="controls">
+  <div class="panel-header"><div class="tiny-cube">◫</div><div><h3>Senaryonu oluştur</h3><p>Önce tutarı ve sınırlarını belirle.</p></div></div>
+  <label class="field"><span>Stake edilen AERO <small>cüzdan gerekmez</small></span><div class="amount-input"><input id="amount" type="number" min="1" max="100000000" step="1" inputmode="decimal" value="10000" required><b>AERO</b></div></label>
+  <label class="field"><span>Kalan kilit süresi <small>tahsis gücünü etkiler</small></span><select id="duration"><option value="perpetual">Perpetual — maksimum güç</option><option value="48" selected>4 yıl — tam güç</option><option value="36">3 yıl</option><option value="24">2 yıl</option><option value="12">1 yıl</option><option value="6">6 ay</option></select></label>
+  <div class="two-fields"><label class="field"><span>İncelenecek ağ</span><select id="chain"><option value="base">Base</option><option value="all">Tüm desteklenen ağlar</option><option value="ethereum">Ethereum</option><option value="optimism">Optimism</option><option value="arbitrum">Arbitrum</option><option value="ink">Ink</option><option value="robinhood">Robinhood Chain</option><option value="arc">Arc</option></select></label><label class="field"><span>Azami havuz sayısı</span><select id="count"><option value="3" selected>3 havuz</option><option value="4">4 havuz</option><option value="5">5 havuz</option></select></label></div>
+  <div class="cap-box"><span><span class="cap-icon">◎</span> Havuz başına üst sınır</span><strong>%35,01</strong><p>Bu, kullanıcı tercihiyle uygulanan maksimum tahsis oranıdır; Aero protokol sınırı değildir.</p></div>
+  <button class="btn btn-primary full" type="submit" id="calculate">Dağılımı hesapla <span>↗</span></button>
+  <button class="btn btn-outline full" type="button" id="example">Örnek veriyle dene</button>
+  <p class="fineprint">Sahip olunan AERO sayısı gerçek tahsis gücüne eşit olmayabilir. Eski veAERO kilitleri için yükseltme durumu ayrıca kontrol edilmelidir.</p>
+ </form>
+ <div class="results-panel" aria-live="polite"><div class="result-header"><div><span class="section-kicker">SENARYO SONUCU</span><h3>Önerilen dağılım <span id="scenario-tag" class="tag-neutral">VERİ BEKLENİYOR</span></h3></div><div class="result-icon">↗</div></div>
+ <div id="result-empty" class="empty-result"><div class="empty-graphic">⌁</div><h4>Henüz bir dağılım hesaplanmadı.</h4><p>Güncel veri yüklendiğinde hesapla düğmesine bas. Örnek verilerle de yöntemi deneyebilirsin.</p></div>
+ <div id="result-ready" hidden><div class="result-total"><div><span>47 saatlik varsayımsal toplam</span><strong id="result-total">—</strong></div><div><span>Efektif tahsis gücü</span><strong id="result-power">—</strong></div></div><div id="result-bars" class="result-bars"></div><div class="result-summary"><div><span>Ücret payı (FEES)</span><b id="result-fees">—</b></div><div><span>Teşvik payı</span><b id="result-incentives">—</b></div></div><p id="result-caveat" class="result-warning"></p><button type="button" class="btn btn-outline full" id="copy-plan">Dağılımı kopyala</button></div>
+ </div></div>
+</section>
+<section id="markets" class="market-section"><div class="section-heading"><div><div class="section-kicker">02 / PİYASA RADARI</div><h2>Havuzları <span>yakından incele.</span></h2><p>Mevcut tahsis gücü, gerçekleşmiş günlük gelir hızı ve varsayımsal payını karşılaştır.</p></div></div>
+ <div class="market-surface"><div class="market-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="market-search" type="search" placeholder="Token veya havuz adresi ara" autocomplete="off" aria-label="Token veya havuz adresi ara"></label><label class="market-sort"><span>Sırala</span><select id="market-sort"><option value="scenario">10K AERO ile pay</option><option value="revenue">Havuz gelir hızı</option><option value="weight">Tahsis gücü</option></select></label></div>
+ <div class="table-scroller"><table class="market-table"><thead><tr><th>HAVUZ / AĞ</th><th>MEVCUT GÜÇ</th><th>GÜNLÜK GELİR HIZI</th><th>10K İLE 47 SAAT*</th><th>DURUM</th></tr></thead><tbody id="market-rows"><tr><td colspan="5" class="table-loading">Kaynak verisi bekleniyor…</td></tr></tbody></table></div><div class="market-bottom"><span id="market-count">—</span><button type="button" id="more-markets">Daha fazla göster ↓</button></div>
+ <p class="table-footnote">* Varsayımsal: yeni tahsis gücünün havuzun mevcut gücüne eklenmesi ve gözlenen ücret hızının sürmesi varsayılır. İşlem masrafları, teşvik değişiklikleri ve tahsis limitleri sonucu etkileyebilir.</p>
+ </div>
+</section>
+<section class="why-section"><div class="section-heading"><div><div class="section-kicker">03 / GERÇEK DEĞER</div><h2>Bir APR tablosundan <span>daha fazlası.</span></h2></div></div><div class="features"><article><div class="feature-symbol">◈</div><h3>Kendi etkini hesaba kat</h3><p>Bir havuza eklediğin güç ödül payını değiştirir. Bu etki hesaplamanın içinde yer alır.</p></article><article><div class="feature-symbol">◷</div><h3>Zaman damgasını gör</h3><p>Geçmiş ücret ve teşvik gözlemleri ile veri gecikmesi açıkça belirtilir.</p></article><article><div class="feature-symbol">◇</div><h3>Eksik veriyi gizleme</h3><p>Sıfır tahsis gücü ve eksik gözlemler, kesin getiri gibi sıralanmaz.</p></article></div></section>
+<section id="method" class="method-section"><div class="section-kicker">04 / ŞEFFAF METODOLOJİ</div><div class="method-layout"><div><h2>Nasıl <span>hesaplıyoruz?</span></h2><p>Başlangıçta kullanıcı <strong>10.000 AERO</strong> ve dört yıllık kalan süre seçer. Örnek hesap tutarı değiştirilebilir. Mevcut yeni sistemde havuz gelirleri ve tahsis gücü kullanılır; 2026 öncesi veAERO oyları güncel gelirmiş gibi gösterilmez.</p><a href="https://app.aero.xyz/markets/allocate" rel="noopener noreferrer" target="_blank">Aero'nun resmî tahsis ekranı ↗</a></div><div class="method-steps"><div><b>01</b><p><strong>Gücü hesapla.</strong> Süreli sAERO için miktar × kalan süre / 48 ay. Perpetual için tam güç varsayılır.</p></div><div><b>02</b><p><strong>Payını hesapla.</strong> Kendi havuz tahsis gücün / (mevcut havuz gücü + senin tahsisin).</p></div><div><b>03</b><p><strong>Geliri ölçekle.</strong> Son gözlenen günlük FEES ve teşvik hızının 47 saat sürdüğü varsayımıyla payı hesapla.</p></div><div><b>04</b><p><strong>Dağıt.</strong> En fazla beş havuz, havuz başına %35,01 ve toplam %100 koşuluyla en iyi 14 aday arasında senaryoları karşılaştır.</p></div></div></div><div class="method-note"><strong>Bilmen gerekenler:</strong> Bu model geleceği bilmez, fiyat/teşvik değişimini ve tam zincirler arası işlem maliyetlerini tahmin etmez. Üçüncü tarafın saatlik gözlemlerini kullanır; bağımsız teyit edilmiş resmî Aero API'si değildir. Tahsis işlemine ancak resmî uygulamada kendi kararınla geçebilirsin.</div></section>
+<section class="archive-section"><div><div class="section-kicker">ARAŞTIRMA ARŞİVİ</div><h2>950 havuzluk araştırmamız <span>korunuyor.</span></h2><p>2026 Ekim birleşmesi öncesindeki FEES, BRIBES, havuz karşılaştırmaları ve GenLayer denemeleri tarihsel araştırma olarak ayrı tutuluyor. Bunlar güncel sAERO gelirleri değildir.</p></div><a href="https://github.com/eser07/aeropredict-ai/tree/grass-main/research/p9_unified" target="_blank" rel="noopener noreferrer" class="btn btn-outline">P9 arşivini incele ↗</a></section>
+<section id="support" class="support-section"><div><div class="section-kicker">AÇIK ARAŞTIRMA · TOPLULUK</div><h2>Bağımsız çalışmayı <span>destekle.</span></h2><p>AeroPredict AI bağımsız bir araştırma projesidir. İsteğe bağlı destek bölümündeki alıcı adresi henüz tanımlanmadı; bir adres paylaşılana kadar ödeme yönlendirmesi yapmayız.</p></div><div class="donate-card"><div class="donate-icon">♡</div><h3>Topluluk desteği</h3><p id="donate-label">Bağış adresi henüz eklenmedi.</p><code id="donate-address"></code><button id="donate-copy" type="button" class="btn btn-outline full" disabled>Adres eklendiğinde kopyalanabilir</button><small>Sadece kamuya açık bir alıcı adresi kullanılacak. Cüzdan bağlama veya imza istemiyoruz.</small></div></section>
+</main>
+<footer class="footer"><div class="foot-brand">AeroPredict <b>AI</b><span>Veriye dayalı araştırma · Bağımsız proje · 2026</span></div><div class="foot-links"><a href="https://app.aero.xyz" target="_blank" rel="noopener noreferrer">Resmî Aero</a><a href="https://github.com/araxis33/aero-vote-radar" target="_blank" rel="noopener noreferrer">Veri kaynağı</a><a href="https://github.com/eser07/aeropredict-ai" target="_blank" rel="noopener noreferrer">Kaynak kod</a></div><p>Finansal tavsiye değildir. Geçmiş gelir hızı gelecekteki kazancı garanti etmez. AeroPredict AI, Aero protokolünün resmî ürünü değildir.</p></footer>
+</div></body></html>
